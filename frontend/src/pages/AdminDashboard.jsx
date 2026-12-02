@@ -38,6 +38,16 @@ export default function AdminDashboard() {
 
   if (loading) return <LoadingSpinner label="Loading dashboard..." />;
 
+  if (!stats) {
+    return (
+      <EmptyState
+        icon={TrendingUp}
+        title="Couldn't load the dashboard"
+        message="The server did not respond. Please refresh the page to try again."
+      />
+    );
+  }
+
   const cards = [
     { label: 'Total Events', value: stats.totalEvents, icon: CalendarDays, bg: 'var(--color-info-bg)', color: 'var(--color-info)' },
     { label: 'Upcoming Events', value: stats.upcomingEvents, icon: Clock, bg: 'var(--color-warning-bg)', color: 'var(--color-accent-dark)' },
