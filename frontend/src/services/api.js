@@ -1,7 +1,9 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  // In production (Vercel) set VITE_API_URL to the deployed backend, e.g.
+  // https://campus-event-tracker-api.onrender.com/api
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
 });
 
 // Attach JWT token to every request automatically.

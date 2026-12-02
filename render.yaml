@@ -1,0 +1,35 @@
+# Render Blueprint for the Campus Event Tracker backend.
+# Render hosts the Express API. The MySQL database lives on a managed provider
+# (Aiven / Railway / PlanetScale / TiDB) - fill the sync:false values in the
+# Render dashboard after the blueprint is applied.
+services:
+  - type: web
+    name: campus-event-tracker-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: campus_event_tracker
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
